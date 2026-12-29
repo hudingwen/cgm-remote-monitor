@@ -17,7 +17,7 @@ const rows = urlArray.length > 3 ? 2 : 1;
 
 %><html>
 <head>
-  <title><%= process.env.name %></title>
+  <title><%= process.env.name || 'Nightscout' %></title>
   <link rel="preload" href="/css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <style media="screen" type="text/css">
   html, body, table, tr, td {

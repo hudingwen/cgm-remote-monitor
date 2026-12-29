@@ -46,7 +46,7 @@ describe('captured-fixture pill goldens', function () {
             'Run: node tools/captured-fixtures/generate-pill-goldens.js --write'
           );
         }
-        const expected = fs.readFileSync(goldenPath, 'utf8');
+        const expected = fs.readFileSync(goldenPath, 'utf8').replace(/\r\n/g, '\n');
         const result = captureRun(sourceDir);
         result.errors.should.deepEqual({}, 'unexpected plugin errors during capture: ' + JSON.stringify(result.errors));
         const actual = stableStringify(result);

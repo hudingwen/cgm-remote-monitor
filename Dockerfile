@@ -1,11 +1,14 @@
-FROM node:22-alpine AS builder
+# Use an official Node.js LTS image (default: Node 22 LTS; override via --build-arg NODE_IMAGE=node:20-alpine if needed).
+ARG NODE_IMAGE=node:22-alpine
+
+FROM ${NODE_IMAGE} AS builder
 
 LABEL maintainer="Nightscout Contributors"
 
 WORKDIR /opt/app
 
 # Copy only the files needed to install dependencies and build the webpack bundle.
-COPY package.json package-lock.json .babelrc ./
+COPY package.json package-lock.json .babelrc .browserslistrc .npmrc ./
 COPY bundle/ ./bundle/
 COPY webpack/ ./webpack/
 COPY bin/generateRandomString.js ./bin/
@@ -21,7 +24,7 @@ RUN npm ci --cache /tmp/empty-cache --omit=optional --force && \
   npm prune --omit=dev --omit=optional && \
   rm -rf /tmp/*
 
-FROM node:22-alpine AS runtime
+FROM ${NODE_IMAGE} AS runtime
 
 LABEL maintainer="Nightscout Contributors"
 

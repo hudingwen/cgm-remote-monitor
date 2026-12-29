@@ -139,7 +139,50 @@ function buildCtx (profileRecords) {
   return ctx;
 }
 
+function withPinnedLocaleAndTimezone (locale, timeZone, fn) {
+  const origToLocaleString = Date.prototype.toLocaleString;
+  const origToLocaleTimeString = Date.prototype.toLocaleTimeString;
+  const origToLocaleDateString = Date.prototype.toLocaleDateString;
+
+  function resolveLocale (locales) {
+    if (locales == null) return locale;
+    if (Array.isArray(locales) && locales.length === 0) return locale;
+    return locales;
+  }
+
+  function resolveOptions (options) {
+    if (options && Object.prototype.hasOwnProperty.call(options, 'timeZone')) {
+      return options;
+    }
+    return Object.assign({}, options, { timeZone });
+  }
+
+  Date.prototype.toLocaleString = function (locales, options) {
+    return origToLocaleString.call(this, resolveLocale(locales), resolveOptions(options));
+  };
+  Date.prototype.toLocaleTimeString = function (locales, options) {
+    return origToLocaleTimeString.call(this, resolveLocale(locales), resolveOptions(options));
+  };
+  Date.prototype.toLocaleDateString = function (locales, options) {
+    return origToLocaleDateString.call(this, resolveLocale(locales), resolveOptions(options));
+  };
+
+  try {
+    return fn();
+  } finally {
+    Date.prototype.toLocaleString = origToLocaleString;
+    Date.prototype.toLocaleTimeString = origToLocaleTimeString;
+    Date.prototype.toLocaleDateString = origToLocaleDateString;
+  }
+}
+
 function captureRun (sourceDir) {
+  return withPinnedLocaleAndTimezone('en-US', 'America/Los_Angeles', function () {
+    return captureRunInner(sourceDir);
+  });
+}
+
+function captureRunInner (sourceDir) {
   const fixture = loadFixture(sourceDir);
   const time = pickTime(fixture);
   const ctx = buildCtx(fixture.profileRecords);

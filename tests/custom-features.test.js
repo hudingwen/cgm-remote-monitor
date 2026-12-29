@@ -185,6 +185,7 @@ describe('custom features (v15.0.9 upgrade verification)', function () {
       const docs = [
         { type: 'sgv', sgv: 126.6, date: validEpoch, dateString: 'invalid-date-string' },
         { type: 'sgv', sgv: '108.4', date: 'bad-date', dateString: '2025-02-01T10:00:00.000+08:00' },
+        { type: 'sgv', sgv: 95.2, date: 0, dateString: '2025-03-01T10:00:00.000+08:00' },
         { type: 'mbg', mbg: 115, date: validEpoch }
       ];
 
@@ -202,7 +203,42 @@ describe('custom features (v15.0.9 upgrade verification)', function () {
       result[1].utcOffset.should.equal(480);
       result[1].sgv.should.equal(108);
 
-      should.not.exist(result[2].sgv);
+      result[2].sysTime.should.equal('2025-03-01T02:00:00.000Z');
+      result[2].utcOffset.should.equal(480);
+      result[2].sgv.should.equal(95);
+
+      should.not.exist(result[3].sgv);
+    });
+
+    it('does not trigger KEEP_PUSH when KEEP_PUSH is false/0/off and appends with & when PUSH_URL has query', function (done) {
+      keepHits = [];
+      delete process.lastUpdateTime;
+      process.env.KEEP_PUSH = 'false';
+      process.env.PUSH_URL = 'http://127.0.0.1:' + port + '/keep?token=abc';
+      process.env.uid = 'u-keep2';
+
+      const { entries } = createMockEntries();
+
+      entries.create([{ type: 'sgv', sgv: 180, date: Date.now() }], function (err) {
+        if (err) return done(err);
+
+        process.env.KEEP_PUSH = 'true';
+        entries.create([{ type: 'sgv', sgv: 180.1559, date: Date.now() }], function (err2) {
+          if (err2) return done(err2);
+
+          setTimeout(function () {
+            try {
+              keepHits.length.should.equal(1);
+              const parsed = new URL('http://127.0.0.1' + keepHits[0]);
+              parsed.searchParams.get('token').should.equal('abc');
+              parsed.searchParams.get('value5').should.equal('ns-keep');
+              done();
+            } catch (e) {
+              done(e);
+            }
+          }, 200);
+        });
+      });
     });
 
     it('sends KEEP_PUSH with v15.0.9 MMOL_TO_MGDL (18.01559) and skips non-sgv batches', function (done) {
@@ -287,8 +323,8 @@ describe('custom features (v15.0.9 upgrade verification)', function () {
     it('renders process.env.name across views including frame.html and apple-mobile-web-app-title', function () {
       const viewsDir = path.resolve(__dirname, '../views');
       const indexHtml = fs.readFileSync(path.join(viewsDir, 'index.html'), 'utf8');
-      indexHtml.should.containEql('<title><%= process.env.name %></title>');
-      indexHtml.should.containEql('<meta name="apple-mobile-web-app-title" content="<%= process.env.name %>">');
+      indexHtml.should.containEql("<title><%= process.env.name || 'Nightscout' %></title>");
+      indexHtml.should.containEql("<meta name=\"apple-mobile-web-app-title\" content=\"<%= process.env.name || 'Nightscout' %>\">");
       indexHtml.should.containEql('<li data-hours="48">48</li>');
 
       const frameRendered = ejs.render(
@@ -296,6 +332,14 @@ describe('custom features (v15.0.9 upgrade verification)', function () {
         { settings: {} }
       );
       frameRendered.should.containEql('<title>CustomTestNS</title>');
+
+      delete process.env.name;
+      const frameFallback = ejs.render(
+        fs.readFileSync(path.join(viewsDir, 'frame.html'), 'utf8'),
+        { settings: {} }
+      );
+      frameFallback.should.containEql('<title>Nightscout</title>');
+      process.env.name = 'CustomTestNS';
 
       const toolbarRendered = ejs.render(
         fs.readFileSync(path.join(viewsDir, 'partials/toolbar.ejs'), 'utf8'),
