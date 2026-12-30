@@ -230,6 +230,7 @@
     "Pump Battery Change": "Troca de Bateria da Bomba",
     "Pump Battery Age": "Idade Bateria da Bomba",
     "Pump Battery Low Alarm": "Alarme de Bateria Fraca da Bomba",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Troca de Bateria da Bomba atrasada!",
     "When enabled an alarm may sound.": "Quando ativado um alarme pode soar.",
     "Urgent High Alarm": "Alarme Muito Alto",

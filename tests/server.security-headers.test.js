@@ -210,4 +210,18 @@ describe('server security headers', function () {
       "img-src 'self' data: https: http:"
     );
   });
+
+  it('allows configured preCheckUrl origin in CSP connect-src', async function () {
+    const prev = process.env.preCheckUrl;
+    process.env.preCheckUrl = 'https://billing.example.com/api/expire-check?v=1';
+    try {
+      const res = await getRobots(securityApp({
+        secureCsp: true
+      }));
+      res.headers['content-security-policy'].should.containEql('https://billing.example.com');
+    } finally {
+      if (prev === undefined) delete process.env.preCheckUrl;
+      else process.env.preCheckUrl = prev;
+    }
+  });
 });

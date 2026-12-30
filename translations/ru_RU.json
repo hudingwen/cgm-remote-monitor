@@ -230,6 +230,7 @@
     "Pump Battery Change": "Замена батареи помпы",
     "Pump Battery Age": "Батарея помпы работает",
     "Pump Battery Low Alarm": "Внимание! низкий заряд батареи помпы",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Пропущен срок замены батареи!",
     "When enabled an alarm may sound.": "При активации может звучать сигнал",
     "Urgent High Alarm": "Внимание: высокая гликемия ",

@@ -230,6 +230,7 @@
     "Pump Battery Change": "Pumpaelem csere",
     "Pump Battery Age": "Pumpaelem kora (EKOR)",
     "Pump Battery Low Alarm": "Pumpa elem merül riasztás",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Pumpa elem cserére szorul!",
     "When enabled an alarm may sound.": "hanggal történő riasztások",
     "Urgent High Alarm": "Sürgős: magas riasztás",

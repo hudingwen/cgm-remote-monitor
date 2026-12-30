@@ -230,6 +230,7 @@
     "Pump Battery Change": "Pumpun patterin vaihto",
     "Pump Battery Age": "Pumpun Patterin Ikä",
     "Pump Battery Low Alarm": "Varoitus! Pumpun patteri loppumassa",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Pumpun patterin vaihto myöhässä!",
     "When enabled an alarm may sound.": "Aktivointi mahdollistaa äänihälytykset",
     "Urgent High Alarm": "Kriittinen korkea",

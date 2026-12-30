@@ -230,6 +230,7 @@
     "Pump Battery Change": "Byte av pumpbatteri",
     "Pump Battery Age": "Pump Batteriets ålder",
     "Pump Battery Low Alarm": "Pumpbatteri lågt Alarm",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Pumpbatteriet måste bytas!",
     "When enabled an alarm may sound.": "När markerad är ljudlarm aktivt",
     "Urgent High Alarm": "Brådskande högt larmvärde",

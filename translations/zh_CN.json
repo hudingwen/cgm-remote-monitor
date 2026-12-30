@@ -230,6 +230,7 @@
     "Pump Battery Change": "更换泵电池",
     "Pump Battery Age": "泵电池使用时间",
     "Pump Battery Low Alarm": "胰岛素泵电量低",
+    "Enable Alarm Sound": "启用报警声音",
     "Pump Battery change overdue!": "泵电池更换超时！",
     "When enabled an alarm may sound.": "启用后可发出声音报警",
     "Urgent High Alarm": "血糖过高报警",

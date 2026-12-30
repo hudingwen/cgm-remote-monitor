@@ -230,6 +230,7 @@
     "Pump Battery Change": "ポンプバッテリー交換",
     "Pump Battery Age": "Pump Battery Age",
     "Pump Battery Low Alarm": "ポンプバッテリーが低下",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "ポンプバッテリー交換期限切れてます！",
     "When enabled an alarm may sound.": "有効にすればアラームが鳴動します。",
     "Urgent High Alarm": "緊急高血糖アラーム",

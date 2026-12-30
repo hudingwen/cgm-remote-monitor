@@ -230,6 +230,7 @@
     "Pump Battery Change": "Bateria da bomba de infusão de insulina descarregada",
     "Pump Battery Age": "Idade da bateria",
     "Pump Battery Low Alarm": "Alarme de bateria baixa da bomba de infusão de insulina",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Mudança de bateria da bomba atrasada!",
     "When enabled an alarm may sound.": "Quando ativado, um alarme poderá soar",
     "Urgent High Alarm": "URGENTE: Alarme de glicemia alta",

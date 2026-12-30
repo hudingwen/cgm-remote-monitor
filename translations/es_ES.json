@@ -230,6 +230,7 @@
     "Pump Battery Change": "Cambio batería bomba",
     "Pump Battery Age": "Edad de la batería de la bomba",
     "Pump Battery Low Alarm": "Alarma de Bomba Baja",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Cambio de batería de bomba atrasado!",
     "When enabled an alarm may sound.": "Cuando estén activas, una alarma podrá sonar",
     "Urgent High Alarm": "Alarma de glucemia alta urgente",

@@ -230,6 +230,7 @@
     "Pump Battery Change": "Смяна на батерия на помпата",
     "Pump Battery Age": "Възраст на батерията на помпата",
     "Pump Battery Low Alarm": "Аларма за слаба батерия на помпата",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Смяната на батерията на помпата - наложителна",
     "When enabled an alarm may sound.": "Когато е активирано, алармата ще има звук",
     "Urgent High Alarm": "Много висока КЗ",

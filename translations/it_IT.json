@@ -230,6 +230,7 @@
     "Pump Battery Change": "Cambio Batteria Microinfusore",
     "Pump Battery Age": "Età batteria micro",
     "Pump Battery Low Alarm": "Allarme Batteria Microinfusore Bassa",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Sostituzione Batteria del Microinfusore in ritardo!",
     "When enabled an alarm may sound.": "Quando è abilitato, può suonare un allarme.",
     "Urgent High Alarm": "Urgente Glicemia Alta",

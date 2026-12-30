@@ -230,6 +230,7 @@
     "Pump Battery Change": "Αλλαγή μπαταρίας αντλίας",
     "Pump Battery Age": "Χρόνος ζωής μπαταρίας αντλίας",
     "Pump Battery Low Alarm": "Συναγερμός χαμηλής στάθμης μπαταρίας",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Η αλλαγή της μπαταρίας της αντλίας έχει καθυστερήσει!",
     "When enabled an alarm may sound.": "Όταν είναι ενεργοποιημένο, μπορεί να ακουστεί συναγερμός.",
     "Urgent High Alarm": "Ειδοποίηση ιδιαίτερα υψηλής γλυκόζης",

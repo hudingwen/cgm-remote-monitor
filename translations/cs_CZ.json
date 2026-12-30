@@ -230,6 +230,7 @@
     "Pump Battery Change": "Výměna baterie pumpy",
     "Pump Battery Age": "Stáří baterie v pumpě",
     "Pump Battery Low Alarm": "Upozornění na nízký stav baterie pumpy",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Překročen čas pro výměnu baterie!",
     "When enabled an alarm may sound.": "Při povoleném alarmu zní zvuk.",
     "Urgent High Alarm": "Urgentní vysoká glykémie",

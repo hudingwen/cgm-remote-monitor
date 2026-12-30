@@ -347,6 +347,121 @@ describe('custom features (v15.0.9 upgrade verification)', function () {
       );
       toolbarRendered.should.containEql('https://cdn.example.com/logo.png');
       toolbarRendered.should.containEql('CustomTestNS');
+      toolbarRendered.should.containEql('id="myExpire"');
+
+      indexHtml.should.containEql('Copyright © <%= new Date().getFullYear() %>');
+      indexHtml.should.containEql('id="alarm-sound-enabled-browser"');
+    });
+  });
+
+  describe('alarmSoundEnabled toggle & restored official audio files', function () {
+    it('defaults alarmSoundEnabled to false and supports ALARM_SOUND_ENABLED env override', function () {
+      const settings = require('../lib/settings')();
+      settings.enable = '';
+      settings.alarmSoundEnabled.should.equal(false);
+
+      const saved = process.env.ALARM_SOUND_ENABLED;
+      process.env.ALARM_SOUND_ENABLED = 'true';
+      try {
+        const env = require('../lib/server/env')();
+        env.settings.alarmSoundEnabled.should.equal(true);
+      } finally {
+        if (saved === undefined) delete process.env.ALARM_SOUND_ENABLED;
+        else process.env.ALARM_SOUND_ENABLED = saved;
+      }
+    });
+
+    it('provides Enable Alarm Sound translations in en, zh_CN, and zh_TW', function () {
+      require('../translations/en/en.json')['Enable Alarm Sound'].should.equal('Enable Alarm Sound');
+      require('../translations/zh_CN.json')['Enable Alarm Sound'].should.equal('启用报警声音');
+      require('../translations/zh_TW.json')['Enable Alarm Sound'].should.equal('啟用警報聲音');
+    });
+
+    it('restores official non-silent audio files from v15.0.9', function () {
+      const audioDir = path.resolve(__dirname, '../static/audio');
+      fs.statSync(path.join(audioDir, 'alarm.mp3')).size.should.equal(65875);
+      fs.statSync(path.join(audioDir, 'alarm.ogg')).size.should.equal(157050);
+      fs.statSync(path.join(audioDir, 'alarm2.mp3')).size.should.equal(70559);
+      fs.statSync(path.join(audioDir, 'alarm2.ogg')).size.should.equal(145135);
+    });
+  });
+
+  describe('preCheckUrl status exposure', function () {
+    let savedName;
+    let savedUid;
+    let savedPreCheckUrl;
+
+    beforeEach(function () {
+      savedName = process.env.name;
+      savedUid = process.env.uid;
+      savedPreCheckUrl = process.env.preCheckUrl;
+    });
+
+    afterEach(function () {
+      if (savedName === undefined) delete process.env.name;
+      else process.env.name = savedName;
+      if (savedUid === undefined) delete process.env.uid;
+      else process.env.uid = savedUid;
+      if (savedPreCheckUrl === undefined) delete process.env.preCheckUrl;
+      else process.env.preCheckUrl = savedPreCheckUrl;
+    });
+
+    it('exposes name (with fallback), uid, and preCheckUrl in /status.json', function (done) {
+      const express = require('express');
+      const supertest = require('supertest');
+      const statusRoute = require('../lib/api/status');
+      const settings = require('../lib/settings')();
+      settings.enable = '';
+
+      process.env.name = 'ExpireBrand';
+      process.env.uid = 'u-expire-1';
+      process.env.preCheckUrl = 'https://billing.example.com/check';
+
+      const app = express();
+      app.set('name', 'nightscout');
+      app.set('version', '15.0.9');
+      app.enable('api');
+      app.extendedClientSettings = {};
+
+      const env = { settings: settings, extendedSettings: {}, trustProxy: '' };
+      const ctx = {
+        authorization: {
+          authorize: function () { return null; },
+          isPermitted: function () { return function (req, res, next) { next(); }; }
+        },
+        runtimeState: {}
+      };
+      const wares = {
+        sendJSONStatus: function (req, res, next) {
+          res.sendJSONStatus = function (r, code, data) { r.status(code).json(data); };
+          next();
+        },
+        extensions: function () {
+          return function (req, res, next) {
+            if (req.url.endsWith('.json')) {
+              req.url = req.url.replace(/\.json$/, '');
+              req.headers.accept = 'application/json';
+            }
+            next();
+          };
+        }
+      };
+      app.use(statusRoute(app, wares, env, ctx));
+
+      supertest(app)
+        .get('/status.json')
+        .expect(200)
+        .end(function (err, res) {
+          if (err) return done(err);
+          try {
+            res.body.name.should.equal('ExpireBrand');
+            res.body.uid.should.equal('u-expire-1');
+            res.body.preCheckUrl.should.equal('https://billing.example.com/check');
+            done();
+          } catch (e) {
+            done(e);
+          }
+        });
     });
   });
 });

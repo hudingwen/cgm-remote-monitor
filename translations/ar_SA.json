@@ -230,6 +230,7 @@
     "Pump Battery Change": "تغيير بطارية المضخة",
     "Pump Battery Age": "عمر بطارية المضخة",
     "Pump Battery Low Alarm": "تنبيه انخفاض بطارية المضخة",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "تأخر تغيير بطارية المضخة!",
     "When enabled an alarm may sound.": "عند التفعيل قد ينطلق صوت المنبه.",
     "Urgent High Alarm": "تنبيه عالي عاجل",

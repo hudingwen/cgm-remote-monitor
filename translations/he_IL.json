@@ -230,6 +230,7 @@
     "Pump Battery Change": "החלפת סוללת משאבה",
     "Pump Battery Age": "גיל סוללת המשאבה",
     "Pump Battery Low Alarm": "התראת סוללת משאבה חלשה",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "הגיע הזמן להחליף סוללת משאבה!",
     "When enabled an alarm may sound.": "כשמופעל התראות יכולות להישמע.",
     "Urgent High Alarm": "התראת גבוה דחופה",

@@ -230,6 +230,7 @@
     "Pump Battery Change": "Zamjena baterije pumpe",
     "Pump Battery Age": "Pump Battery Age",
     "Pump Battery Low Alarm": "Upozorenje slabe baterije pumpe",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Prošao je rok za zamjenu baterije pumpe!",
     "When enabled an alarm may sound.": "Kad je aktiviran, alarm se može oglasiti",
     "Urgent High Alarm": "Hitni alarm za hiper",

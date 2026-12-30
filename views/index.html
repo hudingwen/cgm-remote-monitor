@@ -265,6 +265,7 @@
             <span class="translate">mins</span>
           </dd>
           <dd><input type="checkbox" id="alarm-pumpbatterylow-browser"><label for="alarm-pumpbatterylow-browser" class="translate">Pump Battery Low Alarm</label></dd>
+          <dd><input type="checkbox" id="alarm-sound-enabled-browser"><label for="alarm-sound-enabled-browser" class="translate">Enable Alarm Sound</label></dd>
         </dl>
         <dl class="toggle">
           <dt><span class="translate">Night Mode</span> <a class="tip" original-title="When enabled the page will be dimmed from 10pm - 6am."><i class="icon-help-circled"></i></a></dt>
@@ -308,7 +309,7 @@
         <div>version <span class="version"></span></div>
         <div> <span class="head"></span></div>
         <p>
-          <div>Copyright © 2023 <a href="#" target="_blank"><%= process.env.name || 'Nightscout' %></a></div>
+          <div>Copyright © <%= new Date().getFullYear() %> <a href="#" target="_blank"><%= process.env.name || 'Nightscout' %></a></div>
           <div>Thanks Nightscout</div>
         </p>
       </fieldset>

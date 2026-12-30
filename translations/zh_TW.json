@@ -230,6 +230,7 @@
     "Pump Battery Change": "幫浦電池更換",
     "Pump Battery Age": "幫浦電池使用時間",
     "Pump Battery Low Alarm": "幫浦電池低電警報",
+    "Enable Alarm Sound": "啟用警報聲音",
     "Pump Battery change overdue!": "幫浦電池更換逾期！",
     "When enabled an alarm may sound.": "啟用後可能會發出警報聲。",
     "Urgent High Alarm": "緊急高血糖警報",

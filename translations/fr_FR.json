@@ -230,6 +230,7 @@
     "Pump Battery Change": "Changer les batteries de la pompe",
     "Pump Battery Age": "Âge de la batterie de la pompe",
     "Pump Battery Low Alarm": "Alarme batterie de la pompe faible",
+    "Enable Alarm Sound": "Enable Alarm Sound",
     "Pump Battery change overdue!": "Changement de la batterie de la pompe nécessaire !",
     "When enabled an alarm may sound.": "Si activée, un alarme peut sonner.",
     "Urgent High Alarm": "Alarme hyperglycémie urgente",
